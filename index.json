@@ -1,0 +1,209 @@
+{
+ "schema": 1,
+ "items": [
+  {
+   "id": "starter-campfire",
+   "kind": "gif",
+   "pack": "starter",
+   "name": "Campfire",
+   "author": "BoostYT4R",
+   "category": "art",
+   "description": "",
+   "version": "1.0.0",
+   "minFirmware": "1.16.0",
+   "license": "CC0-1.0",
+   "frames": 32,
+   "bytes": 34154,
+   "files": [
+    {
+     "src": "packs/starter/campfire.gif",
+     "as": "anim.gif"
+    }
+   ],
+   "app": {
+    "schema": 1,
+    "id": "starter-campfire",
+    "name": "Campfire",
+    "version": "1.0.0",
+    "author": "BoostYT4R",
+    "category": "art",
+    "description": "",
+    "minFirmware": "1.16.0",
+    "kind": "gif",
+    "screen": {
+     "blocks": [
+      {
+       "type": "gif",
+       "src": "anim.gif",
+       "x": 0,
+       "y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "starter-digital-rain",
+   "kind": "gif",
+   "pack": "starter",
+   "name": "Digital Rain",
+   "author": "BoostYT4R",
+   "category": "art",
+   "description": "",
+   "version": "1.0.0",
+   "minFirmware": "1.16.0",
+   "license": "CC0-1.0",
+   "frames": 40,
+   "bytes": 36687,
+   "files": [
+    {
+     "src": "packs/starter/digital-rain.gif",
+     "as": "anim.gif"
+    }
+   ],
+   "app": {
+    "schema": 1,
+    "id": "starter-digital-rain",
+    "name": "Digital Rain",
+    "version": "1.0.0",
+    "author": "BoostYT4R",
+    "category": "art",
+    "description": "",
+    "minFirmware": "1.16.0",
+    "kind": "gif",
+    "screen": {
+     "blocks": [
+      {
+       "type": "gif",
+       "src": "anim.gif",
+       "x": 0,
+       "y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "game-score",
+   "kind": "app",
+   "name": "Game Score",
+   "author": "BoostYT4R",
+   "category": "sports",
+   "description": "Your team's live score, today's game or the last final. NFL, NBA, MLB, NHL, college football and MLS.",
+   "version": "1.0.0",
+   "minFirmware": "1.16.0",
+   "bytes": 2631,
+   "files": [
+    {
+     "src": "apps/game-score/app.json",
+     "as": "app.json"
+    }
+   ],
+   "domains": [
+    "site.api.espn.com"
+   ]
+  },
+  {
+   "id": "starter-rocket",
+   "kind": "gif",
+   "pack": "starter",
+   "name": "Rocket",
+   "author": "BoostYT4R",
+   "category": "fun",
+   "description": "",
+   "version": "1.0.0",
+   "minFirmware": "1.16.0",
+   "license": "CC0-1.0",
+   "frames": 32,
+   "bytes": 12255,
+   "files": [
+    {
+     "src": "packs/starter/rocket.gif",
+     "as": "anim.gif"
+    }
+   ],
+   "app": {
+    "schema": 1,
+    "id": "starter-rocket",
+    "name": "Rocket",
+    "version": "1.0.0",
+    "author": "BoostYT4R",
+    "category": "fun",
+    "description": "",
+    "minFirmware": "1.16.0",
+    "kind": "gif",
+    "screen": {
+     "blocks": [
+      {
+       "type": "gif",
+       "src": "anim.gif",
+       "x": 0,
+       "y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "starter-sunset",
+   "kind": "image",
+   "pack": "starter",
+   "name": "Sunset",
+   "author": "BoostYT4R",
+   "category": "art",
+   "description": "",
+   "version": "1.0.0",
+   "minFirmware": "1.16.0",
+   "license": "CC0-1.0",
+   "frames": 1,
+   "bytes": 6814,
+   "files": [
+    {
+     "src": "packs/starter/sunset.gif",
+     "as": "anim.gif"
+    }
+   ],
+   "app": {
+    "schema": 1,
+    "id": "starter-sunset",
+    "name": "Sunset",
+    "version": "1.0.0",
+    "author": "BoostYT4R",
+    "category": "art",
+    "description": "",
+    "minFirmware": "1.16.0",
+    "kind": "image",
+    "screen": {
+     "blocks": [
+      {
+       "type": "gif",
+       "src": "anim.gif",
+       "x": 0,
+       "y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "yt-subs",
+   "kind": "app",
+   "name": "YouTube Subs",
+   "author": "BoostYT4R",
+   "category": "social",
+   "description": "Live subscriber count for any YouTube channel.",
+   "version": "1.0.0",
+   "minFirmware": "1.16.0",
+   "bytes": 1159,
+   "files": [
+    {
+     "src": "apps/yt-subs/app.json",
+     "as": "app.json"
+    }
+   ],
+   "domains": [
+    "www.googleapis.com"
+   ]
+  }
+ ]
+}
