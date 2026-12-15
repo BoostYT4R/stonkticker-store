@@ -1,0 +1,21 @@
+name: Check submission
+on:
+  pull_request:
+    paths: ['apps/**', 'packs/**', 'tools/**']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Check apps and packs
+        run: node tools/check.mjs
+      - name: Render previews
+        if: always()
+        run: node tools/previews.mjs previews
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: previews, path: previews/, if-no-files-found: ignore }
