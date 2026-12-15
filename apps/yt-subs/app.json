@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "yt-subs",
+  "name": "YouTube Subs",
+  "version": "1.0.0",
+  "author": "BoostYT4R",
+  "category": "social",
+  "description": "Live subscriber count for any YouTube channel.",
+  "minFirmware": "1.16.0",
+  "settings": [
+    { "key": "handle", "label": "Channel handle", "type": "text", "required": true, "hint": "Like @MrBeast" },
+    { "key": "key", "label": "YouTube Data API key", "type": "secret", "required": true, "hint": "Free from Google Cloud Console" }
+  ],
+  "data": {
+    "url": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&forHandle={{handle}}&key={{key}}",
+    "refresh": 300,
+    "fields": {
+      "name": "items.0.snippet.title",
+      "subs": "items.0.statistics.subscriberCount"
+    }
+  },
+  "sample": { "name": "Boost", "subs": "128734" },
+  "screen": {
+    "blocks": [
+      { "type": "text", "text": "{{name}}", "x": 32, "y": 1, "align": "center", "color": "muted" },
+      { "type": "text", "text": "{{subs}}", "x": 32, "y": 9, "align": "center", "size": 2, "color": "accent" },
+      { "type": "text", "text": "subs", "x": 32, "y": 24, "align": "center", "color": "muted" }
+    ]
+  }
+}

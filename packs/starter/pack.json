@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "starter",
+  "name": "Starter pack",
+  "author": "BoostYT4R",
+  "version": "1.0.0",
+  "license": "CC0-1.0",
+  "description": "Four originals to get you going.",
+  "items": [
+    { "file": "campfire.gif", "name": "Campfire", "category": "art" },
+    { "file": "digital-rain.gif", "name": "Digital Rain", "category": "art" },
+    { "file": "rocket.gif", "name": "Rocket", "category": "fun" },
+    { "file": "sunset.gif", "name": "Sunset", "category": "art" }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "game-score",
+  "name": "Game Score",
+  "version": "1.0.0",
+  "author": "BoostYT4R",
+  "category": "sports",
+  "description": "Your team's live score, today's game or the last final. NFL, NBA, MLB, NHL, college football and MLS.",
+  "minFirmware": "1.16.0",
+  "settings": [
+    { "key": "league", "label": "League", "type": "select", "default": "football/nfl",
+      "options": [["football/nfl", "NFL"], ["basketball/nba", "NBA"], ["baseball/mlb", "MLB"], ["hockey/nhl", "NHL"], ["football/college-football", "College football"], ["soccer/usa.1", "MLS"]] },
+    { "key": "team", "label": "Team abbreviation", "type": "text", "required": true, "hint": "Like KC, LAL, NYY" }
+  ],
+  "data": {
+    "url": "https://site.api.espn.com/apis/site/v2/sports/{{league}}/scoreboard",
+    "refresh": 60,
+    "select": { "list": "events", "match": "shortName", "contains": "{{team}}" },
+    "noMatch": "No game today",
+    "fields": {
+      "home": "item.competitions.0.competitors.0.team.abbreviation",
+      "homeColor": "item.competitions.0.competitors.0.team.color",
+      "homeScore": "item.competitions.0.competitors.0.score",
+      "away": "item.competitions.0.competitors.1.team.abbreviation",
+      "awayColor": "item.competitions.0.competitors.1.team.color",
+      "awayScore": "item.competitions.0.competitors.1.score",
+      "state": "item.status.type.state",
+      "status": "item.status.type.shortDetail"
+    }
+  },
+  "sample": { "home": "BUF", "homeColor": "00338d", "homeScore": "24", "away": "KC", "awayColor": "e31837", "awayScore": "27", "state": "in", "status": "4th 2:14" },
+  "screen": {
+    "blocks": [
+      { "type": "rect", "x": 0, "y": 0, "w": 31, "h": 9, "color": "{{awayColor}}" },
+      { "type": "rect", "x": 33, "y": 0, "w": 31, "h": 9, "color": "{{homeColor}}" },
+      { "type": "text", "text": "{{away}}", "x": 15, "y": 1, "align": "center", "color": "white" },
+      { "type": "text", "text": "{{home}}", "x": 48, "y": 1, "align": "center", "color": "white" },
+      { "type": "text", "text": "{{awayScore}}", "x": 15, "y": 11, "align": "center", "size": 2, "color": "text", "when": "state!=pre" },
+      { "type": "text", "text": "{{homeScore}}", "x": 48, "y": 11, "align": "center", "size": 2, "color": "text", "when": "state!=pre" },
+      { "type": "text", "text": "@", "x": 32, "y": 15, "align": "center", "color": "muted", "when": "state=pre" },
+      { "type": "rect", "x": 2, "y": 27, "w": 2, "h": 2, "color": "red", "when": "state=in" },
+      { "type": "text", "text": "{{status|upper}}", "x": 32, "y": 26, "align": "center", "font": "small", "color": "muted" }
+    ]
+  }
+}
