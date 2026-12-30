@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "id": "timer",
+  "name": "Timer",
+  "version": "1.0.0",
+  "author": "BoostYT4R",
+  "category": "tools",
+  "description": "A countdown timer in the clock's rolling digits. Set it from the control page: presets or your own time, pause, +1 minute and a whole-screen Time's up flash.",
+  "minFirmware": "1.16.30",
+  "sample": {
+    "timer": "4:32",
+    "timerSet": "5:00",
+    "timerPct": "90",
+    "timerState": "running",
+    "timerFlash": ""
+  },
+  "screen": {
+    "blocks": [
+      {
+        "type": "bitmap",
+        "x": 1,
+        "y": 0,
+        "palette": {
+          "A": "accent",
+          "B": "text"
+        },
+        "when": "timerState!=done",
+        "rows": [
+          "..AAA..",
+          "...A...",
+          ".AAAAA.",
+          "A..B..A",
+          "A..B..A",
+          "A...B.A",
+          "A.....A",
+          ".AAAAA."
+        ]
+      },
+      {
+        "type": "text",
+        "text": "TIMER",
+        "x": 10,
+        "y": 1,
+        "font": "small",
+        "color": "muted",
+        "when": "timerState!=done"
+      },
+      {
+        "type": "text",
+        "text": "READY",
+        "x": 61,
+        "y": 1,
+        "align": "right",
+        "font": "small",
+        "color": "muted",
+        "when": "timerState=idle"
+      },
+      {
+        "type": "text",
+        "text": "PAUSED",
+        "x": 63,
+        "y": 1,
+        "align": "right",
+        "font": "small",
+        "color": "accent",
+        "when": "timerState=paused"
+      },
+      {
+        "type": "clocknum",
+        "text": "{{timer}}",
+        "x": 32,
+        "y": 11,
+        "h": 15,
+        "align": "center",
+        "color": "text",
+        "when": "timerState!=done",
+        "roll": true
+      },
+      {
+        "type": "bar",
+        "x": 2,
+        "y": 29,
+        "w": 60,
+        "h": 2,
+        "value": "{{timerPct}}",
+        "color": "accent",
+        "bg": "#333333",
+        "when": "timerState!=done"
+      },
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 32,
+        "color": "accent",
+        "when": "timerFlash=1"
+      },
+      {
+        "type": "text",
+        "text": "TIME'S UP!",
+        "x": 32,
+        "y": 12,
+        "align": "center",
+        "color": "black",
+        "when": "timerFlash=1"
+      },
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 32,
+        "fill": false,
+        "color": "accent",
+        "when": "timerFlash=0"
+      },
+      {
+        "type": "text",
+        "text": "TIME'S UP!",
+        "x": 32,
+        "y": 4,
+        "align": "center",
+        "color": "accent",
+        "when": "timerFlash=0"
+      },
+      {
+        "type": "clocknum",
+        "text": "0:00",
+        "x": 32,
+        "y": 14,
+        "h": 13,
+        "align": "center",
+        "color": "text",
+        "when": "timerFlash=0"
+      }
+    ]
+  }
+}
