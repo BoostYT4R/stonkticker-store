@@ -86,7 +86,7 @@ An app is one JSON file: where to get data, which values to pull out, and how to
 | type | properties |
 | --- | --- |
 | `text` | `text`, `x`, `y` (top), `align` (left, center, right: x is the left edge, middle or right edge), `size` 1-3, `font` (`classic` or `small`), `color`. Text that's too wide shrinks to fit. |
-| `clocknum` | Big rounded digits like the ticker's clock: `text` (digits, `.` and `-`), `x`, `y`, `h` (height), `align`, `color` |
+| `clocknum` | Big rounded digits like the ticker's clock: `text` (digits, `.`, `-` and `:`), `x`, `y`, `h` (height), `align`, `color`, `roll` (true: digits roll like the clock's when they change; needs firmware 1.16.30) |
 | `rect` | `x`, `y`, `w`, `h`, `color`, `fill` (default true) |
 | `line` | `x1`, `y1`, `x2`, `y2`, `color` |
 | `bar` | Progress bar: `x`, `y`, `w`, `h`, `value`, `max` (default 100), `color`, `bg` |
@@ -94,6 +94,8 @@ An app is one JSON file: where to get data, which values to pull out, and how to
 | `gif` | `src` (a `.gif` in the app's folder), `x`, `y`. One per app. |
 
 **Text templates.** `{{field}}` inserts a value; add a format with `|`: `upper`, `lower`, `comma` (12,345), `compact` (12.3K), `int`, `fixed1`, `fixed2`. A missing value shows as `-`.
+
+**Timer values** (firmware 1.16.30+, used by the Timer app): `{{timer}}` (time left, like 4:32), `{{timerSet}}`, `{{timerPct}}` (0-100 left), `{{timerState}}` (idle, running, paused, done) and `{{timerFlash}}` (1 and 0 in turn while done). The control page shows Timer controls when an app with the id `timer` is installed, and a running timer takes over the screen.
 
 **Colors.** `accent`, `text` and `muted` follow the buyer's theme; `up` and `down` are their price colors; also `white`, `black`, `red`, `green`, `blue`, `yellow`, `orange`, `purple`, `pink`, `cyan`, `gray`, or a hex color like `#ff8800`. Colors can come from data too: `"color": "{{homeColor}}"`.
 
