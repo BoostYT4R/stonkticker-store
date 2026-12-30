@@ -164,6 +164,7 @@
   // ---------- drawing ----------
   // S: { theme }, app: parsed app.json, vals: field values, ms: time on this slide,
   // assets: { 'file.gif': decoded gif }, opts.noMatch: data.select found nothing.
+  const ROLL = new WeakMap(); // (v1.16.30) per-block odometer state
   function draw(g, S, app, vals, ms, assets, opts) {
     const th = root.Screens ? root.Screens.themeOf(S || {}) : { acc: [255, 184, 61], br: [241, 228, 204], mut: [169, 147, 122] };
     const sc = app.screen || {};
@@ -179,9 +180,14 @@
       switch (bl.type) {
         case 'text': drawText(g, bl, fill(bl.text, vals), c); break;
         case 'clocknum': {
-          const s = fill(bl.text, vals).replace(/[^0-9.\-]/g, ''), h = bl.h || 15;
+          const s = fill(bl.text, vals).replace(/[^0-9.:\-]/g, ''), h = bl.h || 15;
           const w = root.ClockDigits.clockNumWidth(s, h), x = alignX(bl, w);
-          root.ClockDigits.drawClockNumber(g, s, x, bl.y || 0, h, c); break;
+          if (bl.roll) { // (v1.16.30) odometer roll, like the clock
+            const R = ROLL.get(bl) || { cur: s, prev: s, at: [] }, now = Date.now();
+            if (R.cur !== s) { const same = R.cur.length === s.length; R.prev = same ? R.cur : s; R.at = [...s].map((ch, i) => same && R.cur[i] !== ch ? now : 0); R.cur = s; }
+            ROLL.set(bl, R);
+            root.ClockDigits.drawClockNumber(g, s, x, bl.y || 0, h, c, R.prev, [...s].map((ch, i) => R.at[i] ? Math.min(1, (now - R.at[i]) / 380) : 1));
+          } else root.ClockDigits.drawClockNumber(g, s, x, bl.y || 0, h, c); break;
         }
         case 'rect': if (bl.fill === false) { g.hline(bl.x, bl.y, bl.w, c); g.hline(bl.x, bl.y + bl.h - 1, bl.w, c); g.vline(bl.x, bl.y, bl.h, c); g.vline(bl.x + bl.w - 1, bl.y, bl.h, c); } else g.fillRect(bl.x, bl.y, bl.w, bl.h, c); break;
         case 'line': g.line(bl.x1, bl.y1, bl.x2, bl.y2, c); break;
