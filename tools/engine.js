@@ -228,21 +228,30 @@ const FONTS = {"classic": [0, 0, 0, 0, 0, 62, 91, 79, 91, 62, 62, 107, 79, 107, 
   const NUM_STEP = 15.0, NUM_INK = 27;
   function clockNumWidth(str, h) {
     const sc = h / NUM_INK; let w = 0, nd = 0;
-    for (const c of str) { if (c >= '0' && c <= '9') nd++; else if (c === '.') w += Math.max(4, Math.round(9 * sc)); else if (c === '-') w += Math.round(12 * sc); }
+    for (const c of str) { if (c >= '0' && c <= '9') nd++; else if (c === '.') w += Math.max(4, Math.round(9 * sc)); else if (c === '-') w += Math.round(12 * sc); else if (c === ':') w += Math.max(5, Math.round(10 * sc)); }
     return w + (nd ? (nd - 1) * NUM_STEP * sc + 16 * sc : 0);
   }
-  function drawClockNumber(g, str, x, y, h, col) {
+  // (v1.16.30) prev/prog: odometer roll (see the C++ drawClockNumber()).
+  function drawClockNumber(g, str, x, y, h, col, prev, prog) {
     const sc = h / NUM_INK, T = [], marks = [];
-    let cx = x, k = 0;
+    let cx = x, k = 0, i = -1, rolling = false;
     for (const c of str) {
+      i++;
       if (c >= '0' && c <= '9') {
-        const s = SLOTS4[k++ % 4];
-        T.push(glyphT(+c, col, cx, y - 0.65 * sc + s[1] * 0.4, s[2] * 0.6 * Math.PI / 180, sc * s[3], 0));
+        const s = SLOTS4[k++ % 4], oy = y - 0.65 * sc + s[1] * 0.4, rot = s[2] * 0.6 * Math.PI / 180;
+        const pc = prev && prev[i];
+        if (prog && prog[i] < 1 && pc >= '0' && pc <= '9' && pc !== c) {
+          const e = 1 - (1 - prog[i]) * (1 - prog[i]), travel = h + 4;
+          T.push(glyphT(+pc, col, cx, oy, rot, sc * s[3], e * travel), glyphT(+c, col, cx, oy, rot, sc * s[3], -(1 - e) * travel));
+          rolling = true;
+        } else T.push(glyphT(+c, col, cx, oy, rot, sc * s[3], 0));
         cx += NUM_STEP * sc;
       } else if (c === '.') { const w = Math.max(4, Math.round(9 * sc)); marks.push(['.', Math.round(cx + 2.5 * sc), Math.round(y + h - 2)]); cx += w; }
       else if (c === '-') { const w = Math.round(12 * sc); marks.push(['-', Math.round(cx + 2 * sc), Math.round(y + h / 2), w - 2]); cx += w; }
+      else if (c === ':') { const w = Math.max(5, Math.round(10 * sc)), mx = Math.round(cx + (w - 2) / 2); marks.push(['.', mx, Math.round(y + h * 0.28)], ['.', mx, Math.round(y + h * 0.68)]); cx += w; }
     }
-    drawGlyphs(g, T, x - 3, y - 3, cx + 16 * sc + 3, y + h + 3);
+    if (rolling) drawGlyphs(g, T, x - 3, y - 1, cx + 16 * sc + 3, y + h + 1);
+    else drawGlyphs(g, T, x - 3, y - 3, cx + 16 * sc + 3, y + h + 3);
     for (const m of marks) { if (m[0] === '.') g.fillRect(m[1], m[2], 2, 2, col); else g.fillRect(m[1], m[2], m[3], 2, col); }
     return x + clockNumWidth(str, h);
   }
